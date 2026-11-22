@@ -288,7 +288,20 @@ export function Matches() {
                 'volei_de_praia': '/sumula-volei-praia',
                 'tenis-mesa': '/sumula-tenis-mesa',
                 'tenis-de-mesa': '/sumula-tenis-mesa',
-                'jiu-jitsu': '/sumula-jiu-jitsu'
+                'jiu-jitsu': '/sumula-jiu-jitsu',
+                'jiujitsu': '/sumula-jiu-jitsu',
+                'bjj': '/sumula-jiu-jitsu',
+                'judo': '/sumula-judo',
+                'judô': '/sumula-judo',
+                'karate': '/sumula-karate',
+                'karatê': '/sumula-karate',
+                'boxe': '/sumula-boxe',
+                'boxing': '/sumula-boxe',
+                'muay-thai': '/sumula-muay-thai',
+                'muaythai': '/sumula-muay-thai',
+                'muay thai': '/sumula-muay-thai',
+                'xadrez': '/sumula-xadrez',
+                'chess': '/sumula-xadrez'
             };
 
             const suffix = sumulaRoutes[sportSlug] || '/sumula';
@@ -737,7 +750,21 @@ export function Matches() {
                                         'futevolei': '/sumula-futevolei',
                                         'volei-praia': '/sumula-volei-praia',
                                         'tenis-mesa': '/sumula-tenis-mesa',
-                                        'jiu-jitsu': '/sumula-jiu-jitsu'
+                                        'tenis-de-mesa': '/sumula-tenis-mesa',
+                                        'jiu-jitsu': '/sumula-jiu-jitsu',
+                                        'jiujitsu': '/sumula-jiu-jitsu',
+                                        'bjj': '/sumula-jiu-jitsu',
+                                        'judo': '/sumula-judo',
+                                        'judô': '/sumula-judo',
+                                        'karate': '/sumula-karate',
+                                        'karatê': '/sumula-karate',
+                                        'boxe': '/sumula-boxe',
+                                        'boxing': '/sumula-boxe',
+                                        'muay-thai': '/sumula-muay-thai',
+                                        'muaythai': '/sumula-muay-thai',
+                                        'muay thai': '/sumula-muay-thai',
+                                        'xadrez': '/sumula-xadrez',
+                                        'chess': '/sumula-xadrez'
                                     };
                                     const suffix = sumulaRoutes[sportSlug] || '/sumula';
                                     window.location.href = `/admin/matches/${selectedMatch.id}${suffix}`;

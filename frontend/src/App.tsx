@@ -88,6 +88,11 @@ import { SumulaFutevolei } from './pages/Matches/SumulaFutevolei';
 import { SumulaVoleiPraia } from './pages/Matches/SumulaVoleiPraia';
 import { SumulaTenisMesa } from './pages/Matches/SumulaTenisMesa';
 import { SumulaJiuJitsu } from './pages/Matches/SumulaJiuJitsu';
+import { SumulaJudo } from './pages/Matches/SumulaJudo';
+import { SumulaKarate } from './pages/Matches/SumulaKarate';
+import { SumulaBoxe } from './pages/Matches/SumulaBoxe';
+import { SumulaMuayThai } from './pages/Matches/SumulaMuayThai';
+import { SumulaXadrez } from './pages/Matches/SumulaXadrez';
 import { MatchPrintView } from './pages/Matches/MatchPrintView';
 import { TestUpload } from './pages/Public/TestUpload';
 import { ForgotPassword } from './pages/ForgotPassword';
@@ -231,6 +236,11 @@ function App() {
               <Route path="matches/:id/sumula-volei-praia" element={<SumulaVoleiPraia />} />
               <Route path="matches/:id/sumula-tenis-mesa" element={<SumulaTenisMesa />} />
               <Route path="matches/:id/sumula-jiu-jitsu" element={<SumulaJiuJitsu />} />
+              <Route path="matches/:id/sumula-judo" element={<SumulaJudo />} />
+              <Route path="matches/:id/sumula-karate" element={<SumulaKarate />} />
+              <Route path="matches/:id/sumula-boxe" element={<SumulaBoxe />} />
+              <Route path="matches/:id/sumula-muay-thai" element={<SumulaMuayThai />} />
+              <Route path="matches/:id/sumula-xadrez" element={<SumulaXadrez />} />
             </Route>
             <Route path="matches/:id/sumula-print" element={<MatchPrintView />} />
           </Route>

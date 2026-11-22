@@ -77,6 +77,12 @@ class DatabaseSeeder extends Seeder
         $vol = \App\Models\Sport::firstOrCreate(['slug' => 'volei'], ['name' => 'Vôlei', 'category_type' => 'team', 'icon_name' => 'volleyball']);
         $run = \App\Models\Sport::firstOrCreate(['slug' => 'corrida'], ['name' => 'Corrida', 'category_type' => 'racing', 'icon_name' => 'run']);
         $ten = \App\Models\Sport::firstOrCreate(['slug' => 'tenis'], ['name' => 'Tênis', 'category_type' => 'match', 'icon_name' => 'tennis']);
+        \App\Models\Sport::firstOrCreate(['slug' => 'jiu-jitsu'], ['name' => 'Jiu-Jitsu', 'category_type' => 'combat', 'icon_name' => 'swords']);
+        \App\Models\Sport::firstOrCreate(['slug' => 'judo'], ['name' => 'Judô', 'category_type' => 'combat', 'icon_name' => 'swords']);
+        \App\Models\Sport::firstOrCreate(['slug' => 'karate'], ['name' => 'Karatê', 'category_type' => 'combat', 'icon_name' => 'swords']);
+        \App\Models\Sport::firstOrCreate(['slug' => 'boxe'], ['name' => 'Boxe', 'category_type' => 'combat', 'icon_name' => 'boxing-glove']);
+        \App\Models\Sport::firstOrCreate(['slug' => 'muay-thai'], ['name' => 'Muay Thai', 'category_type' => 'combat', 'icon_name' => 'boxing-glove']);
+        \App\Models\Sport::firstOrCreate(['slug' => 'xadrez'], ['name' => 'Xadrez', 'category_type' => 'table', 'icon_name' => 'chess-knight']);
 
 
         // 4. Usuários Admins

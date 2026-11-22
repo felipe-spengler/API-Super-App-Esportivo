@@ -609,7 +609,12 @@ export function AdminMatchManager() {
         else if (sportSlug === 'futevolei') sumulaPath = `/admin/matches/${matchId}/sumula-futevolei`;
         else if (sportSlug === 'volei-de-praia' || sportSlug === 'volei-praia' || sportSlug === 'volei_de_praia') sumulaPath = `/admin/matches/${matchId}/sumula-volei-praia`;
         else if (sportSlug === 'tenis-de-mesa' || sportSlug === 'tenis-mesa') sumulaPath = `/admin/matches/${matchId}/sumula-tenis-mesa`;
-        else if (sportSlug === 'jiu-jitsu') sumulaPath = `/admin/matches/${matchId}/sumula-jiu-jitsu`;
+        else if (sportSlug === 'jiu-jitsu' || sportSlug === 'jiujitsu' || sportSlug === 'bjj') sumulaPath = `/admin/matches/${matchId}/sumula-jiu-jitsu`;
+        else if (sportSlug === 'judo' || sportSlug === 'judô') sumulaPath = `/admin/matches/${matchId}/sumula-judo`;
+        else if (sportSlug === 'karate' || sportSlug === 'karatê') sumulaPath = `/admin/matches/${matchId}/sumula-karate`;
+        else if (sportSlug === 'boxe' || sportSlug === 'boxing') sumulaPath = `/admin/matches/${matchId}/sumula-boxe`;
+        else if (sportSlug === 'muay-thai' || sportSlug === 'muaythai' || sportSlug === 'muay thai') sumulaPath = `/admin/matches/${matchId}/sumula-muay-thai`;
+        else if (sportSlug === 'xadrez' || sportSlug === 'chess') sumulaPath = `/admin/matches/${matchId}/sumula-xadrez`;
 
         navigate(sumulaPath);
     };

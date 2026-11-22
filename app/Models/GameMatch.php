@@ -163,7 +163,7 @@ class GameMatch extends Model
         }
 
         // Modalidades do sistema que usam cronômetro decrescente
-        return in_array($sportSlug, ['futsal', 'basquete', 'handebol', 'jiu-jitsu'], true);
+        return in_array($sportSlug, ['futsal', 'basquete', 'handebol', 'jiu-jitsu', 'judo', 'karate', 'boxe', 'muay-thai'], true);
     }
 
     public function getCountCountDownAttribute(): bool

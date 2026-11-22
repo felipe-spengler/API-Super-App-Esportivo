@@ -7,6 +7,8 @@ import { PrintVolley } from './PrintTemplates/PrintVolley';
 import { PrintTennis } from './PrintTemplates/PrintTennis';
 import { PrintBasketball } from './PrintTemplates/PrintBasketball';
 import { PrintHandball } from './PrintTemplates/PrintHandball';
+import { PrintCombat } from './PrintTemplates/PrintCombat';
+import { PrintChess } from './PrintTemplates/PrintChess';
 
 export function MatchPrintView() {
     const { id } = useParams();
@@ -50,6 +52,12 @@ export function MatchPrintView() {
         }
         if (sportSlug === 'handebol') {
             return <PrintHandball match={match} rosters={rosters} events={events} />;
+        }
+        if (['jiu-jitsu', 'jiujitsu', 'bjj', 'judo', 'karate', 'boxe', 'boxing', 'muay-thai', 'muaythai'].some(s => sportSlug.includes(s))) {
+            return <PrintCombat match={match} rosters={rosters} events={events} />;
+        }
+        if (sportSlug === 'xadrez' || sportSlug === 'chess') {
+            return <PrintChess match={match} rosters={rosters} events={events} />;
         }
         return <PrintFootball match={match} rosters={rosters} events={events} />;
     };
