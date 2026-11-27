@@ -32,7 +32,9 @@ config.json
 
 # Capacitor / Mobile (Frontend inside Backend)
 frontend/android/
-frontend/ios/
+# frontend/ios/ (precisa estar no repositório para o build do GitHub Actions)
+frontend/ios/App/Pods/
+frontend/ios/App/Podfile.lock
 frontend/dist/
 frontend/node_modules/
 capacitor-welcome.md
