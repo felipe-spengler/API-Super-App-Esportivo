@@ -6,7 +6,7 @@ on:
 jobs:
   build:
     name: Build & Upload to App Store Connect
-    runs-on: macos-14
+    runs-on: macos-latest
 
     steps:
       - name: Checkout Repository
@@ -115,15 +115,12 @@ jobs:
           APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
           APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
         run: |
-          # Criar pasta e arquivo de chave da Apple
           mkdir -p ~/.appstoreconnect/private_keys
           echo -n "$APP_STORE_CONNECT_KEY_BASE64" | base64 --decode -o ~/.appstoreconnect/private_keys/AuthKey_${APP_STORE_CONNECT_KEY_ID}.p8
 
-          # Encontrar o arquivo .ipa
           IPA_PATH=$(find $RUNNER_TEMP/build_output -name "*.ipa" | head -n 1)
           echo "Subindo o arquivo: $IPA_PATH para o App Store Connect..."
 
-          # Validação e Envio com altool oficial da Apple
           xcrun altool --validate-app \
             -f "$IPA_PATH" \
             -t ios \
