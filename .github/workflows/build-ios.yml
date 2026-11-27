@@ -1,11 +1,11 @@
-name: Build iOS IPA
+name: Build and Upload iOS App
 
 on:
   workflow_dispatch:
 
 jobs:
   build:
-    name: Build iOS App
+    name: Build & Upload to App Store Connect
     runs-on: macos-14
 
     steps:
@@ -102,9 +102,38 @@ jobs:
             -exportOptionsPlist ExportOptions.plist \
             -exportPath $RUNNER_TEMP/build_output
 
-      - name: Upload IPA Artifact
+      - name: Upload IPA Artifact to GitHub
         uses: actions/upload-artifact@v4
         with:
           name: Esportes7-iOS-IPA
           path: ${{ runner.temp }}/build_output/*.ipa
           retention-days: 7
+
+      - name: Upload IPA to App Store Connect
+        env:
+          APP_STORE_CONNECT_KEY_BASE64: ${{ secrets.APP_STORE_CONNECT_KEY_BASE64 }}
+          APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+        run: |
+          # Criar pasta e arquivo de chave da Apple
+          mkdir -p ~/.appstoreconnect/private_keys
+          echo -n "$APP_STORE_CONNECT_KEY_BASE64" | base64 --decode -o ~/.appstoreconnect/private_keys/AuthKey_${APP_STORE_CONNECT_KEY_ID}.p8
+
+          # Encontrar o arquivo .ipa
+          IPA_PATH=$(find $RUNNER_TEMP/build_output -name "*.ipa" | head -n 1)
+          echo "Subindo o arquivo: $IPA_PATH para o App Store Connect..."
+
+          # Validação e Envio com altool oficial da Apple
+          xcrun altool --validate-app \
+            -f "$IPA_PATH" \
+            -t ios \
+            --apiKey "$APP_STORE_CONNECT_KEY_ID" \
+            --apiIssuer "$APP_STORE_CONNECT_ISSUER_ID"
+
+          xcrun altool --upload-app \
+            -f "$IPA_PATH" \
+            -t ios \
+            --apiKey "$APP_STORE_CONNECT_KEY_ID" \
+            --apiIssuer "$APP_STORE_CONNECT_ISSUER_ID"
+
+          echo "Upload concluído com sucesso para o App Store Connect!"
