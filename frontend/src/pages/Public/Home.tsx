@@ -52,6 +52,7 @@ export function PublicHome() {
 
     const [cities, setCities] = useState<City[]>([]);
     const [loading, setLoading] = useState(true);
+    const [fetchError, setFetchError] = useState(false);
     const [clubs, setClubs] = useState<Club[]>([]);
     const [loadingClubs, setLoadingClubs] = useState(false);
     const [selectedCityId, setSelectedCityId] = useState<number | null>(null);
@@ -62,6 +63,8 @@ export function PublicHome() {
     }, []);
 
     const fetchCities = async () => {
+        setLoading(true);
+        setFetchError(false);
         try {
             const response = await api.get('/cities');
             const cityList: City[] = Array.isArray(response.data) ? response.data : [];
@@ -71,6 +74,7 @@ export function PublicHome() {
             }
         } catch (error) {
             console.error('Erro ao buscar cidades', error);
+            setFetchError(true);
         } finally {
             setLoading(false);
         }
@@ -154,9 +158,29 @@ export function PublicHome() {
                             <div className="w-9 h-9 border-[3px] border-indigo-100 border-t-indigo-600 rounded-full animate-spin" />
                             <span className="text-slate-400 font-medium text-sm">Carregando cidades disponíveis...</span>
                         </div>
+                    ) : fetchError ? (
+                        <div className="text-center py-8 bg-slate-50 rounded-2xl border border-slate-200/60 space-y-3">
+                            <p className="text-sm font-medium text-slate-600">Não foi possível carregar as cidades no momento.</p>
+                            <button
+                                onClick={fetchCities}
+                                className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-xl shadow-sm transition-all active:scale-95"
+                            >
+                                Tentar novamente
+                            </button>
+                        </div>
                     ) : filteredCities.length === 0 ? (
                         <div className="text-center py-8 bg-slate-50 rounded-2xl border border-slate-200/60">
-                            <p className="text-sm font-medium text-slate-500">Nenhuma cidade encontrada para "{searchQuery}".</p>
+                            <p className="text-sm font-medium text-slate-500">
+                                {searchQuery ? `Nenhuma cidade encontrada para "${searchQuery}".` : 'Nenhuma cidade cadastrada no momento.'}
+                            </p>
+                            {searchQuery && (
+                                <button
+                                    onClick={() => setSearchQuery('')}
+                                    className="mt-2 text-xs text-indigo-600 font-semibold hover:underline"
+                                >
+                                    Limpar busca
+                                </button>
+                            )}
                         </div>
                     ) : (
                         <div className="space-y-3 relative z-10">

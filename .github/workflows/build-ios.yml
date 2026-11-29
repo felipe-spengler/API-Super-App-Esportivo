@@ -9,6 +9,15 @@ jobs:
     runs-on: macos-latest
 
     steps:
+      - name: Select latest Xcode
+        run: |
+          LATEST_XCODE=$(find /Applications -maxdepth 1 -name "Xcode*.app" | sort -V | tail -n 1)
+          if [ -n "$LATEST_XCODE" ]; then
+            echo "Selecionando Xcode: $LATEST_XCODE"
+            sudo xcode-select -s "$LATEST_XCODE/Contents/Developer"
+          fi
+          xcodebuild -version
+
       - name: Checkout Repository
         uses: actions/checkout@v4
 
