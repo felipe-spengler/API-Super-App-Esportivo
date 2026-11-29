@@ -23,6 +23,12 @@ jobs:
 
       - name: Build Web Assets
         working-directory: frontend
+        env:
+          VITE_API_URL: https://esportes7.com.br/api
+          VITE_REVERB_APP_KEY: appesportivo2026
+          VITE_REVERB_HOST: esportes7.com.br
+          VITE_REVERB_PORT: 443
+          VITE_REVERB_SCHEME: https
         run: npm run build
 
       - name: Sync Capacitor iOS

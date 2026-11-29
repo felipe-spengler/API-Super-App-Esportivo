@@ -45,9 +45,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             const storedToken = localStorage.getItem('@AppEsportivo:token');
 
             if (storedUser && storedToken) {
-                // Opcional: Validar token com backend aqui
-                setUser(JSON.parse(storedUser));
-                api.defaults.headers.common['Authorization'] = `Bearer ${storedToken}`;
+                try {
+                    setUser(JSON.parse(storedUser));
+                    api.defaults.headers.common['Authorization'] = `Bearer ${storedToken}`;
+                } catch (e) {
+                    console.error('Erro ao processar dados de autenticação:', e);
+                    localStorage.removeItem('@AppEsportivo:user');
+                    localStorage.removeItem('@AppEsportivo:token');
+                }
             }
 
             if (localStorage.getItem('@AppEsportivo:sa_token')) {

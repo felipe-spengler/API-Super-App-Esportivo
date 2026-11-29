@@ -18,7 +18,7 @@ const echo = new Echo({
     encrypted: true,
 
     // Configurações do Pusher para melhor estabilidade
-    authEndpoint: `${import.meta.env.VITE_API_URL}/broadcasting/auth`,
+    authEndpoint: `${import.meta.env.VITE_API_URL || 'https://esportes7.com.br/api'}/broadcasting/auth`,
 
     // Configurações adicionais para debugging (apenas em desenvolvimento)
     ...(import.meta.env.DEV && {
