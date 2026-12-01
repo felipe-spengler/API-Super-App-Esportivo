@@ -62,7 +62,6 @@ import { PublicLayout } from './layouts/PublicLayout';
 import { SumulaLayout } from './layouts/SumulaLayout';
 import { PublicHome } from './pages/Public/Home';
 import { ClubHome } from './pages/Public/ClubHome';
-import { Wallet } from './pages/Public/Wallet';
 import { Agenda } from './pages/Public/Agenda';
 import { Shop } from './pages/Public/Shop';
 import { RaceDetails } from './pages/Public/RaceDetails';
@@ -75,7 +74,6 @@ import { MyTeamForm } from './pages/Public/MyTeamForm';
 import { MyTeamDetails } from './pages/Public/MyTeamDetails';
 import { MyInscriptions } from './pages/Public/MyInscriptions';
 import { MyOrders } from './pages/Public/MyOrders';
-import { Voting } from './pages/Public/Voting';
 import { ChampionshipInscription } from './pages/Public/ChampionshipInscription';
 import { SumulaVolei } from './pages/Matches/SumulaVolei';
 import { SumulaFutsal } from './pages/Matches/SumulaFutsal';
@@ -94,7 +92,6 @@ import { SumulaBoxe } from './pages/Matches/SumulaBoxe';
 import { SumulaMuayThai } from './pages/Matches/SumulaMuayThai';
 import { SumulaXadrez } from './pages/Matches/SumulaXadrez';
 import { MatchPrintView } from './pages/Matches/MatchPrintView';
-import { TestUpload } from './pages/Public/TestUpload';
 import { ForgotPassword } from './pages/ForgotPassword';
 import { ResetPassword } from './pages/ResetPassword';
 import { PrivacyPolicy } from './pages/Public/PrivacyPolicy';
@@ -119,7 +116,6 @@ function App() {
             <Route path="/club-home/:slug" element={<ClubHome />} />
             <Route path="/club-home/:slug/explore" element={<ClubExplore />} />
             <Route path="/club-home/:slug/championships" element={<ClubExplore />} />
-            <Route path="/wallet" element={<Wallet />} />
             <Route path="/agenda" element={<Agenda />} />
             <Route path="/club-home/:slug/agenda" element={<Agenda />} />
             <Route path="/shop" element={<Shop />} />
@@ -142,7 +138,6 @@ function App() {
             <Route path="/races/:id/register" element={<RaceRegister />} />
             <Route path="/public/race-register/:id" element={<RaceRegister />} />
             <Route path="/matches/:id/print" element={<MatchPrintView />} />
-            <Route path="/test-upload" element={<TestUpload />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/deletar-conta" element={<DeletarConta />} />
 
@@ -152,7 +147,6 @@ function App() {
             <Route path="/profile/teams/:id" element={<MyTeamDetails />} />
             <Route path="/profile/inscriptions" element={<MyInscriptions />} />
             <Route path="/profile/orders" element={<MyOrders />} />
-            <Route path="/voting" element={<Voting />} />
           </Route>
 
           <Route path="/login" element={<Login />} />
