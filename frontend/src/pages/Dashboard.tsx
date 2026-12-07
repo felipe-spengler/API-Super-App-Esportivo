@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import { Users, Trophy, DollarSign, UserPlus, Loader2, Calendar, CheckCircle2, TrendingUp } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Users, Trophy, DollarSign, UserPlus, Loader2, Calendar, CheckCircle2, List, ArrowRight } from 'lucide-react';
 import api from '../services/api';
 
 export function Dashboard() {
@@ -117,18 +118,76 @@ export function Dashboard() {
             </div>
 
             <div className="grid lg:grid-cols-3 gap-8">
-                {/* Platform Activity Chart Placeholder */}
-                <div className="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
-                    <div className="flex items-center justify-between mb-8">
-                        <h2 className="text-xl font-bold text-gray-800">Visão Geral de Atividades</h2>
+                {/* Quick Operations Panel */}
+                <div className="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-8">
+                    <div className="flex items-center justify-between mb-6">
+                        <h2 className="text-xl font-bold text-gray-800">Acesso Rápido</h2>
                     </div>
 
-                    <div className="flex items-center justify-center h-64 border-2 border-dashed border-gray-200 rounded-xl">
-                        <div className="text-center">
-                            <TrendingUp className="w-12 h-12 text-gray-300 mx-auto mb-3" />
-                            <p className="text-gray-400 text-sm font-medium">Gráficos de atividade em desenvolvimento</p>
-                            <p className="text-gray-300 text-xs mt-1">Estatísticas detalhadas em breve</p>
-                        </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <Link
+                            to="/admin/championships"
+                            className="p-5 rounded-xl border border-gray-100 bg-gray-50/70 hover:bg-indigo-50/60 hover:border-indigo-200 transition-all flex items-center justify-between group"
+                        >
+                            <div className="flex items-center gap-4">
+                                <div className="p-3 rounded-xl bg-indigo-100 text-indigo-600">
+                                    <Trophy className="w-6 h-6" />
+                                </div>
+                                <div>
+                                    <p className="font-bold text-gray-900 group-hover:text-indigo-700">Campeonatos</p>
+                                    <p className="text-xs text-gray-500">Gerenciar eventos e tabelas</p>
+                                </div>
+                            </div>
+                            <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-indigo-600" />
+                        </Link>
+
+                        <Link
+                            to="/admin/matches"
+                            className="p-5 rounded-xl border border-gray-100 bg-gray-50/70 hover:bg-emerald-50/60 hover:border-emerald-200 transition-all flex items-center justify-between group"
+                        >
+                            <div className="flex items-center gap-4">
+                                <div className="p-3 rounded-xl bg-emerald-100 text-emerald-600">
+                                    <List className="w-6 h-6" />
+                                </div>
+                                <div>
+                                    <p className="font-bold text-gray-900 group-hover:text-emerald-700">Partidas e Súmulas</p>
+                                    <p className="text-xs text-gray-500">Operar placar e súmula ao vivo</p>
+                                </div>
+                            </div>
+                            <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-emerald-600" />
+                        </Link>
+
+                        <Link
+                            to="/admin/teams"
+                            className="p-5 rounded-xl border border-gray-100 bg-gray-50/70 hover:bg-blue-50/60 hover:border-blue-200 transition-all flex items-center justify-between group"
+                        >
+                            <div className="flex items-center gap-4">
+                                <div className="p-3 rounded-xl bg-blue-100 text-blue-600">
+                                    <Users className="w-6 h-6" />
+                                </div>
+                                <div>
+                                    <p className="font-bold text-gray-900 group-hover:text-blue-700">Equipes</p>
+                                    <p className="text-xs text-gray-500">Cadastro e elencos dos times</p>
+                                </div>
+                            </div>
+                            <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-blue-600" />
+                        </Link>
+
+                        <Link
+                            to="/admin/players"
+                            className="p-5 rounded-xl border border-gray-100 bg-gray-50/70 hover:bg-violet-50/60 hover:border-violet-200 transition-all flex items-center justify-between group"
+                        >
+                            <div className="flex items-center gap-4">
+                                <div className="p-3 rounded-xl bg-violet-100 text-violet-600">
+                                    <UserPlus className="w-6 h-6" />
+                                </div>
+                                <div>
+                                    <p className="font-bold text-gray-900 group-hover:text-violet-700">Atletas</p>
+                                    <p className="text-xs text-gray-500">Gerenciar jogadores cadastrados</p>
+                                </div>
+                            </div>
+                            <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-violet-600" />
+                        </Link>
                     </div>
                 </div>
 
@@ -154,9 +213,12 @@ export function Dashboard() {
                             </div>
                         ))}
                     </div>
-                    <button className="w-full mt-8 py-3 text-sm font-bold text-indigo-600 bg-indigo-50 rounded-xl hover:bg-indigo-100 transition-colors">
-                        Ver todas as atividades
-                    </button>
+                    <Link
+                        to="/admin/matches"
+                        className="block text-center w-full mt-8 py-3 text-sm font-bold text-indigo-600 bg-indigo-50 rounded-xl hover:bg-indigo-100 transition-colors"
+                    >
+                        Ver partidas e súmulas
+                    </Link>
                 </div>
             </div>
         </div>

@@ -96,13 +96,13 @@ export function IndividualChampionshipDetails() {
             color: 'text-orange-500',
             link: `/admin/individual/championships/${id}/coupons`
         },
-        {
+        ...(import.meta.env.VITE_IOS_APP !== 'true' ? [{
             title: 'Financeiro (Asaas)',
             desc: 'Acompanhe as taxas, boletos e o status das vendas.',
             icon: CreditCard,
             color: 'text-indigo-500',
             link: `/admin/individual/championships/${id}/payments`
-        },
+        }] : []),
         {
             title: 'Categorias',
             desc: 'Defina preços, idades e sexos por categoria de prova.',

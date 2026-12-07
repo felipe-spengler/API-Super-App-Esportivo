@@ -350,6 +350,7 @@ export function Settings() {
 
 
     const handleRequestModality = (sportName: string) => {
+        if (import.meta.env.VITE_IOS_APP === 'true') return;
         const clubName = settings.name || 'Meu Clube';
         const message = encodeURIComponent(`o clube '${clubName}' gostaria de adicionar a modalidade '${sportName}' ao portfólio`);
         window.open(`https://wa.me/554599736078?text=${message}`, '_blank');
@@ -683,7 +684,7 @@ export function Settings() {
                                                 <div className="w-6 h-6 rounded-full bg-indigo-500 flex items-center justify-center">
                                                     <div className="w-2 h-2 rounded-full bg-white shadow-inner animate-pulse"></div>
                                                 </div>
-                                            ) : (
+                                            ) : import.meta.env.VITE_IOS_APP !== 'true' ? (
                                                 <button
                                                     onClick={(e) => { e.stopPropagation(); handleRequestModality(sport.name); }}
                                                     className="text-xs bg-indigo-600 text-white py-1.5 px-3 rounded-lg font-bold hover:bg-indigo-700 transition-colors flex items-center gap-1 opacity-0 group-hover:opacity-100"
@@ -691,21 +692,23 @@ export function Settings() {
                                                     <MessageSquare className="w-3 h-3" />
                                                     Solicitar
                                                 </button>
-                                            )}
+                                            ) : null}
                                         </div>
                                     );
                                 })}
                             </div>
 
-                            <div className="bg-amber-50 border border-amber-200 rounded-2xl p-6 mt-12 flex items-start gap-4">
-                                <div className="p-3 bg-amber-100 rounded-full text-amber-600">
-                                    <Bell className="w-6 h-6" />
+                            {import.meta.env.VITE_IOS_APP !== 'true' && (
+                                <div className="bg-amber-50 border border-amber-200 rounded-2xl p-6 mt-12 flex items-start gap-4">
+                                    <div className="p-3 bg-amber-100 rounded-full text-amber-600">
+                                        <Bell className="w-6 h-6" />
+                                    </div>
+                                    <div>
+                                        <h3 className="font-bold text-amber-900 mb-1">Dica de Ativação</h3>
+                                        <p className="text-sm text-amber-800 leading-relaxed">As modalidades que não estão habilitadas exigem autorização da equipe técnica do App Esportivo. Clique em "Solicitar" para enviar uma mensagem via WhatsApp.</p>
+                                    </div>
                                 </div>
-                                <div>
-                                    <h3 className="font-bold text-amber-900 mb-1">Dica de Ativação</h3>
-                                    <p className="text-sm text-amber-800 leading-relaxed">As modalidades que não estão habilitadas exigem autorização da equipe técnica do App Esportivo. Clique em "Solicitar" para enviar uma mensagem via WhatsApp.</p>
-                                </div>
-                            </div>
+                            )}
                         </div>
                     )}
 

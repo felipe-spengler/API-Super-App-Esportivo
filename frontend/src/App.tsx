@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { PrivateRoute } from './components/PrivateRoute';
@@ -27,12 +28,7 @@ import { SumulaFutebol } from './pages/Matches/SumulaFutebol';
 import { CreateRaceWizard } from './pages/Corridas/CreateRaceWizard';
 import { RaceResults } from './pages/Corridas/RaceResults';
 import { NewEventSelection } from './pages/EventWizard/NewEventSelection';
-import { ClubList } from './pages/SuperAdmin/ClubList';
-import { ClubForm } from './pages/SuperAdmin/ClubForm';
-import { SystemSettings } from './pages/SuperAdmin/SystemSettings';
-import { IaLaboratory } from './pages/SuperAdmin/IaLaboratory';
 import { AdminProductManager } from './pages/Shop/AdminProductManager';
-import { TemporaryAccess } from './pages/Settings/TemporaryAccess';
 import { ArtEditor } from './pages/Admin/ArtEditor';
 import { IndividualLayout } from './layouts/IndividualLayout';
 import { IndividualChampionshipDetails } from './pages/Admin/Individual/IndividualChampionshipDetails';
@@ -41,10 +37,20 @@ import { IndividualResultManager } from './pages/Admin/Individual/IndividualResu
 import { IndividualArtManager } from './pages/Admin/Individual/IndividualArtManager';
 import { IndividualArtEditor } from './pages/Admin/Individual/IndividualArtEditor';
 import { IndividualCouponManager } from './pages/Admin/Individual/IndividualCouponManager';
-import { IndividualPaymentManager } from './pages/Admin/Individual/IndividualPaymentManager';
 import { IndividualCategoryManager } from './pages/Admin/Individual/IndividualCategoryManager';
 import { IndividualManualResult } from './pages/Admin/Individual/IndividualManualResult';
 import { IndividualProductSummary } from './pages/Admin/Individual/IndividualProductSummary';
+
+const IS_IOS_APP = import.meta.env.VITE_IOS_APP === 'true';
+
+// Módulos exclusivos do painel web (eliminados do bundle iOS em tempo de compilação)
+const ClubList = !IS_IOS_APP ? lazy(() => import('./pages/SuperAdmin/ClubList').then(m => ({ default: m.ClubList }))) : null;
+const ClubForm = !IS_IOS_APP ? lazy(() => import('./pages/SuperAdmin/ClubForm').then(m => ({ default: m.ClubForm }))) : null;
+const SystemSettings = !IS_IOS_APP ? lazy(() => import('./pages/SuperAdmin/SystemSettings').then(m => ({ default: m.SystemSettings }))) : null;
+const IaLaboratory = !IS_IOS_APP ? lazy(() => import('./pages/SuperAdmin/IaLaboratory').then(m => ({ default: m.IaLaboratory }))) : null;
+const TemporaryAccess = !IS_IOS_APP ? lazy(() => import('./pages/Settings/TemporaryAccess').then(m => ({ default: m.TemporaryAccess }))) : null;
+const IndividualPaymentManager = !IS_IOS_APP ? lazy(() => import('./pages/Admin/Individual/IndividualPaymentManager').then(m => ({ default: m.IndividualPaymentManager }))) : null;
+const Shop = !IS_IOS_APP ? lazy(() => import('./pages/Public/Shop').then(m => ({ default: m.Shop }))) : null;
 
 import { Explore } from './pages/Public/Explore';
 import { ClubExplore } from './pages/Public/ClubExplore';
@@ -63,7 +69,6 @@ import { SumulaLayout } from './layouts/SumulaLayout';
 import { PublicHome } from './pages/Public/Home';
 import { ClubHome } from './pages/Public/ClubHome';
 import { Agenda } from './pages/Public/Agenda';
-import { Shop } from './pages/Public/Shop';
 import { RaceDetails } from './pages/Public/RaceDetails';
 import { PublicRaceResults } from './pages/Public/PublicRaceResults';
 import { RaceRegister } from './pages/Public/RaceRegister';
@@ -107,6 +112,7 @@ function App() {
       <ScrollToTop />
       <Toaster position="top-right" />
       <AuthProvider>
+        <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-slate-50"><div className="animate-spin rounded-full h-10 w-10 border-b-2 border-indigo-600"></div></div>}>
         <Routes>
           {/* ÁREA PÚBLICA (Visitante / Atleta) */}
           <Route element={<PublicLayout />}>
@@ -118,7 +124,7 @@ function App() {
             <Route path="/club-home/:slug/championships" element={<ClubExplore />} />
             <Route path="/agenda" element={<Agenda />} />
             <Route path="/club-home/:slug/agenda" element={<Agenda />} />
-            <Route path="/shop" element={<Shop />} />
+            {!IS_IOS_APP && Shop && <Route path="/shop" element={<Shop />} />}
             <Route path="/events/:id" element={<EventDetails />} />
             <Route path="/events/:id/matches" element={<EventMatches />} />
             <Route path="/events/:id/leaderboard" element={<EventLeaderboard />} />
@@ -185,13 +191,13 @@ function App() {
               <Route path="reports" element={<Reports />} />
               <Route path="audit-logs" element={<AuditLogs />} />
               <Route path="settings" element={<Settings />} />
-              <Route path="clubs-manage" element={<ClubList />} />
-              <Route path="clubs-manage/new" element={<ClubForm />} />
-              <Route path="clubs-manage/:id/edit" element={<ClubForm />} />
-              <Route path="system-settings" element={<SystemSettings />} />
-              <Route path="ia-lab" element={<IaLaboratory />} />
+              {!IS_IOS_APP && ClubList && <Route path="clubs-manage" element={<ClubList />} />}
+              {!IS_IOS_APP && ClubForm && <Route path="clubs-manage/new" element={<ClubForm />} />}
+              {!IS_IOS_APP && ClubForm && <Route path="clubs-manage/:id/edit" element={<ClubForm />} />}
+              {!IS_IOS_APP && SystemSettings && <Route path="system-settings" element={<SystemSettings />} />}
+              {!IS_IOS_APP && IaLaboratory && <Route path="ia-lab" element={<IaLaboratory />} />}
               <Route path="products" element={<AdminProductManager />} />
-              <Route path="temporary-access" element={<TemporaryAccess />} />
+              {!IS_IOS_APP && TemporaryAccess && <Route path="temporary-access" element={<TemporaryAccess />} />}
               <Route path="art-editor" element={<ArtEditor />} />
 
               <Route path="matches" element={<Matches />} />
@@ -208,7 +214,7 @@ function App() {
                 <Route path="championships/:id/arts/editor" element={<IndividualArtEditor />} />
                 <Route path="championships/:id/results/manual" element={<IndividualManualResult />} />
                 <Route path="championships/:id/coupons" element={<IndividualCouponManager />} />
-                <Route path="championships/:id/payments" element={<IndividualPaymentManager />} />
+                {!IS_IOS_APP && IndividualPaymentManager && <Route path="championships/:id/payments" element={<IndividualPaymentManager />} />}
                 <Route path="championships/:id/categories" element={<IndividualCategoryManager />} />
                 <Route path="championships/:id/products" element={<IndividualProductSummary />} />
               </Route>
@@ -242,6 +248,7 @@ function App() {
           {/* Fallback */}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        </Suspense>
       </AuthProvider>
     </BrowserRouter>
   );

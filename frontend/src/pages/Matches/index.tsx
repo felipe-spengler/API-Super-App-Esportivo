@@ -1,10 +1,11 @@
 import { useState, useEffect } from 'react';
 import { Calendar, Trash2, Edit, Loader2, Filter, Printer, ClipboardList, X, MapPin, Clock as ClockIcon, Star, CheckCircle, Trophy } from 'lucide-react';
 import api from '../../services/api';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { isSameDay, isYesterday, isThisWeek, parseISO } from 'date-fns';
 
 export function Matches() {
+    const navigate = useNavigate();
     const [matches, setMatches] = useState<any[]>([]);
     const [filteredMatches, setFilteredMatches] = useState<any[]>([]);
     const [loading, setLoading] = useState(true);
@@ -306,7 +307,7 @@ export function Matches() {
 
             const suffix = sumulaRoutes[sportSlug] || '/sumula';
             setIsArbitrationOpen(false);
-            window.location.href = `/admin/matches/${selectedMatch.id}${suffix}`;
+            navigate(`/admin/matches/${selectedMatch.id}${suffix}`);
         } catch (error) {
             console.error("Erro ao salvar arbitragem", error);
             alert("Erro ao salvar dados.");
@@ -767,7 +768,7 @@ export function Matches() {
                                         'chess': '/sumula-xadrez'
                                     };
                                     const suffix = sumulaRoutes[sportSlug] || '/sumula';
-                                    window.location.href = `/admin/matches/${selectedMatch.id}${suffix}`;
+                                    navigate(`/admin/matches/${selectedMatch.id}${suffix}`);
                                 }}
                                 className="flex-1 px-4 py-3 bg-indigo-600 text-white font-bold rounded-xl hover:bg-indigo-700 shadow-lg shadow-indigo-100 transition-all"
                             >

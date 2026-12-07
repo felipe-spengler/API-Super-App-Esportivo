@@ -99,6 +99,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
 
     function impersonate(token: string, newUser: User) {
+        if (import.meta.env.VITE_IOS_APP === 'true') return;
         const currentToken = localStorage.getItem('@AppEsportivo:token');
         const currentUser = localStorage.getItem('@AppEsportivo:user');
 
@@ -116,6 +117,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
 
     function stopImpersonation() {
+        if (import.meta.env.VITE_IOS_APP === 'true') return;
         const saToken = localStorage.getItem('@AppEsportivo:sa_token');
         const saUser = localStorage.getItem('@AppEsportivo:sa_user');
 

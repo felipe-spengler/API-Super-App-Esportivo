@@ -220,7 +220,7 @@ export function ClubHome() {
                 {/* Atalhos Rápidos */}
                 <div>
                     <h2 className="text-lg font-black text-slate-800 mb-5 px-1 uppercase tracking-tight">Atalhos</h2>
-                    <div className="grid grid-cols-3 gap-4">
+                    <div className={`grid ${import.meta.env.VITE_IOS_APP === 'true' ? 'grid-cols-2' : 'grid-cols-3'} gap-4`}>
                         <button
                             className="bg-white rounded-[2rem] p-5 flex flex-col items-center gap-3 shadow-xl shadow-slate-100 border border-slate-50 hover:shadow-2xl hover:border-indigo-100 transition-all active:scale-95 group"
                             onClick={() => navigate(`/club-home/${clubSlug}/championships`)}
@@ -231,15 +231,17 @@ export function ClubHome() {
                             <span className="text-[10px] text-slate-500 font-black uppercase tracking-widest leading-none">Inscrições</span>
                         </button>
 
-                        <button
-                            className="bg-white rounded-[2rem] p-5 flex flex-col items-center gap-3 shadow-xl shadow-slate-100 border border-slate-50 hover:shadow-2xl hover:border-indigo-100 transition-all active:scale-95 group"
-                            onClick={() => navigate('/shop')}
-                        >
-                            <div className="w-14 h-14 bg-indigo-50 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
-                                <Icon icon="fluent-emoji:shopping-bags" className="w-10 h-10" />
-                            </div>
-                            <span className="text-[10px] text-slate-500 font-black uppercase tracking-widest leading-none text-center">Loja</span>
-                        </button>
+                        {import.meta.env.VITE_IOS_APP !== 'true' && (
+                            <button
+                                className="bg-white rounded-[2rem] p-5 flex flex-col items-center gap-3 shadow-xl shadow-slate-100 border border-slate-50 hover:shadow-2xl hover:border-indigo-100 transition-all active:scale-95 group"
+                                onClick={() => navigate('/shop')}
+                            >
+                                <div className="w-14 h-14 bg-indigo-50 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                                    <Icon icon="fluent-emoji:shopping-bags" className="w-10 h-10" />
+                                </div>
+                                <span className="text-[10px] text-slate-500 font-black uppercase tracking-widest leading-none text-center">Loja</span>
+                            </button>
+                        )}
 
                         <button
                             className="bg-white rounded-[2rem] p-5 flex flex-col items-center gap-3 shadow-xl shadow-slate-100 border border-slate-50 hover:shadow-2xl hover:border-indigo-100 transition-all active:scale-95 group"

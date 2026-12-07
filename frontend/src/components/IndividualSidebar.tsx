@@ -20,12 +20,14 @@ export function IndividualSidebar({ isOpen, onClose, championshipId }: SidebarPr
 
     const isActive = (path: string) => location.pathname === path || (path !== '/' && location.pathname.startsWith(path));
 
+    const isIosApp = import.meta.env.VITE_IOS_APP === 'true';
+
     const menuItems = [
         { label: 'Dashboard Evento', path: `/admin/individual/championships/${championshipId}`, icon: Home },
         { label: 'Atletas / Inscrições', path: `/admin/individual/championships/${championshipId}/athletes`, icon: Users },
         { label: 'Cronometragem', path: `/admin/individual/championships/${championshipId}/results`, icon: Timer },
         { label: 'Artes por Categoria', path: `/admin/individual/championships/${championshipId}/arts`, icon: Palette },
-        { label: 'Financeiro', path: `/admin/individual/championships/${championshipId}/payments`, icon: CreditCard },
+        ...(!isIosApp ? [{ label: 'Financeiro', path: `/admin/individual/championships/${championshipId}/payments`, icon: CreditCard }] : []),
         { label: 'Categorias', path: `/admin/individual/championships/${championshipId}/categories`, icon: Layers },
         { label: 'Cupons', path: `/admin/individual/championships/${championshipId}/coupons`, icon: Ticket },
         { label: 'Relatório de Kits', path: `/admin/individual/championships/${championshipId}/products`, icon: Package },

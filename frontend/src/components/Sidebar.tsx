@@ -24,7 +24,8 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
     // user.is_admin is true for both SA and Club Admin (usually).
     // user.club_id is null for SA.
 
-    const isSuperAdmin = user?.is_admin && !user?.club_id;
+    const isIosApp = import.meta.env.VITE_IOS_APP === 'true';
+    const isSuperAdmin = !isIosApp && user?.is_admin && !user?.club_id;
 
     if (isSuperAdmin) {
         menuItems = [
@@ -35,6 +36,17 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
             { label: 'Laboratório IA', path: '/admin/ia-lab', icon: Wand2 },
             { label: 'Relatórios', path: '/admin/reports', icon: BarChart3 },
             { label: 'Ações', path: '/admin/audit-logs', icon: History },
+        ];
+    } else if (isIosApp) {
+        // Menu enxuto e transparente para o app iOS (gestão de campeonatos, partidas e súmulas)
+        menuItems = [
+            { label: 'Dashboard', path: '/admin', icon: Home },
+            { label: 'Campeonatos', path: '/admin/championships', icon: Trophy },
+            { label: 'Partidas', path: '/admin/matches', icon: List },
+            { label: 'Equipes', path: '/admin/teams', icon: Users },
+            { label: 'Jogadores', path: '/admin/players', icon: UserPlus },
+            { label: 'Relatórios', path: '/admin/reports', icon: BarChart3 },
+            { label: 'Configurações', path: '/admin/settings', icon: Settings },
         ];
     } else {
         // Club Admin (Standard) OR Impersonating
@@ -103,7 +115,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
 
             {/* Footer / User Info */}
             <div className="p-4 border-t border-gray-800 bg-gray-950">
-                {isImpersonating && (
+                {!isIosApp && isImpersonating && (
                     <button
                         onClick={stopImpersonation}
                         className="w-full mb-4 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold py-2 px-3 rounded flex items-center justify-center gap-2"

@@ -33,6 +33,7 @@ jobs:
       - name: Build Web Assets
         working-directory: frontend
         env:
+          VITE_IOS_APP: 'true'
           VITE_API_URL: https://esportes7.com.br/api
           VITE_REVERB_APP_KEY: appesportivo2026
           VITE_REVERB_HOST: esportes7.com.br
