@@ -322,6 +322,17 @@ trait ArtGdTrait
                             $sourceImage = @imagecreatefromjpeg($res);
                         }
                     }
+                } elseif (is_string($contentKey) && (str_starts_with($contentKey, 'http') || str_starts_with($contentKey, '/'))) {
+                    $localPath = $this->urlToPath($contentKey);
+                    if ($localPath && file_exists($localPath)) {
+                        $info = @getimagesize($localPath);
+                        if ($info && ($info['mime'] == 'image/png' || $info['mime'] == 'image/webp')) {
+                            $sourceImage = $info['mime'] == 'image/png' ? @imagecreatefrompng($localPath) : @imagecreatefromwebp($localPath);
+                            $sourceIsPng = true;
+                        } else {
+                            $sourceImage = @imagecreatefromjpeg($localPath);
+                        }
+                    }
                 }
 
                 if ($sourceImage) {
@@ -329,41 +340,46 @@ trait ArtGdTrait
                     $dstY = (int) round($y - ($height / 2));
                     $srcW = imagesx($sourceImage);
                     $srcH = imagesy($sourceImage);
+                    $borderRadius = (int) ($el['borderRadius'] ?? 0);
 
                     // Se for foto do atleta e o evento NÃO quer remover fundo:
                     // forçar opacidade total para evitar transparência de PNGs pré-processados
                     $keepBg = ($contentKey === 'player_photo') && !empty($replaceMap['player_photo_keep_bg']);
 
-                    if ($sourceIsPng && !$keepBg) {
-                        // PNG com transparência (fundo removido) — manter alpha
-                        imagealphablending($sourceImage, false);
-                        imagesavealpha($sourceImage, true);
+                    $tempCanvas = imagecreatetruecolor($width, $height);
+                    imagealphablending($tempCanvas, false);
+                    imagesavealpha($tempCanvas, true);
+                    $transparent = imagecolorallocatealpha($tempCanvas, 0, 0, 0, 127);
+                    imagefilledrectangle($tempCanvas, 0, 0, $width, $height, $transparent);
 
-                        $tempCanvas = imagecreatetruecolor($width, $height);
-                        imagealphablending($tempCanvas, false);
-                        imagesavealpha($tempCanvas, true);
-                        $transparent = imagecolorallocatealpha($tempCanvas, 0, 0, 0, 127);
-                        imagefilledrectangle($tempCanvas, 0, 0, $width, $height, $transparent);
-                        imagecopyresampled($tempCanvas, $sourceImage, 0, 0, 0, 0, $width, $height, $srcW, $srcH);
-
-                        imagealphablending($img, true);
-                        imagecopy($img, $tempCanvas, $dstX, $dstY, 0, 0, $width, $height);
-                        imagedestroy($tempCanvas);
-                    } elseif ($sourceIsPng && $keepBg) {
-                        // PNG mas sem remoção de fundo — desenhar sobre canvas opaco para ignorar alpha
-                        $tempCanvas = imagecreatetruecolor($width, $height);
+                    if ($sourceIsPng && $keepBg) {
                         $white = imagecolorallocate($tempCanvas, 255, 255, 255);
                         imagefilledrectangle($tempCanvas, 0, 0, $width, $height, $white);
-                        imagealphablending($sourceImage, true);
-                        imagecopyresampled($tempCanvas, $sourceImage, 0, 0, 0, 0, $width, $height, $srcW, $srcH);
-
-                        imagealphablending($img, true);
-                        imagecopyresampled($img, $tempCanvas, $dstX, $dstY, 0, 0, $width, $height, $width, $height);
-                        imagedestroy($tempCanvas);
-                    } else {
-                        imagealphablending($img, true);
-                        imagecopyresampled($img, $sourceImage, $dstX, $dstY, 0, 0, $width, $height, $srcW, $srcH);
+                        imagealphablending($tempCanvas, true);
                     }
+
+                    imagecopyresampled($tempCanvas, $sourceImage, 0, 0, 0, 0, $width, $height, $srcW, $srcH);
+
+                    if ($borderRadius > 0) {
+                        $r = min($borderRadius, (int) floor(min($width, $height) / 2));
+                        imagealphablending($tempCanvas, false);
+                        for ($py = 0; $py < $r; $py++) {
+                            for ($px = 0; $px < $r; $px++) {
+                                $dx = $r - $px - 0.5;
+                                $dy = $r - $py - 0.5;
+                                if (($dx * $dx + $dy * $dy) > ($r * $r)) {
+                                    imagesetpixel($tempCanvas, $px, $py, $transparent);
+                                    imagesetpixel($tempCanvas, $width - 1 - $px, $py, $transparent);
+                                    imagesetpixel($tempCanvas, $px, $height - 1 - $py, $transparent);
+                                    imagesetpixel($tempCanvas, $width - 1 - $px, $height - 1 - $py, $transparent);
+                                }
+                            }
+                        }
+                    }
+
+                    imagealphablending($img, true);
+                    imagecopy($img, $tempCanvas, $dstX, $dstY, 0, 0, $width, $height);
+                    imagedestroy($tempCanvas);
                     imagedestroy($sourceImage);
                 }
             }

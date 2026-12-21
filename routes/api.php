@@ -352,6 +352,7 @@ Route::middleware(['auth:sanctum', 'audit'])->group(function () {
         // Gerador de Artes Templates
         Route::get('/art-templates', [\App\Http\Controllers\Admin\ArtGeneratorController::class, 'getTemplate']);
         Route::post('/art-templates', [\App\Http\Controllers\Admin\ArtGeneratorController::class, 'saveTemplate']);
+        Route::post('/art-templates/preview', [\App\Http\Controllers\Admin\ArtGeneratorController::class, 'previewTemplate']);
 
         // Artes Individuais (Corridas, etc)
         Route::get('/individual/art-templates', [\App\Http\Controllers\Admin\IndividualArtController::class, 'getTemplate']);

@@ -84,6 +84,56 @@ class ArtGeneratorController extends Controller
         return response()->json(['message' => 'Template salvo com sucesso (Sistema)']);
     }
 
+    public function previewTemplate(Request $request)
+    {
+        $elements = $request->input('elements', []);
+        $bgUrl = $request->input('bg_url');
+        $templateName = $request->input('template_name', 'Craque do Jogo');
+        $sport = strtolower((string) $request->input('sport', 'futebol'));
+
+        $bgFile = null;
+        if ($bgUrl) {
+            $resolved = $this->urlToPath($bgUrl);
+            if ($resolved && file_exists($resolved)) {
+                $bgFile = $resolved;
+            }
+        }
+
+        if (!$bgFile) {
+            if ($templateName === 'Jogo Programado' && str_contains($sport, 'volei')) {
+                $bgFile = 'volei_confronto.jpg';
+            } elseif (in_array($templateName, ['Jogo Programado', 'Confronto'])) {
+                $bgFile = 'fundo_confronto.jpg';
+            } else {
+                $bgFile = 'fundo_craque_do_jogo.jpg';
+            }
+        }
+
+        $srcImg = $this->initImage($bgFile);
+        $img = imagecreatetruecolor(1080, 1920);
+        imagealphablending($img, true);
+        imagesavealpha($img, true);
+        imagecopyresampled($img, $srcImg, 0, 0, 0, 0, 1080, 1920, imagesx($srcImg), imagesy($srcImg));
+        imagedestroy($srcImg);
+
+        $replaceMap = [
+            '{JOGADOR}' => 'CARLOS SILVA',
+            '{CAMPEONATO}' => 'COPA VERÃO 2026',
+            '{RODADA}' => 'FINAL',
+            '{CATEGORIA}' => 'ADULTO MASCULINO',
+            '{PLACAR_CASA}' => '2',
+            '{PLACAR_FORA}' => '1',
+            '{TEMPO}' => '00:42.18',
+            '{PREMIO}' => 'ARTILHEIRO',
+            '{DATA}' => '21/12 19:30',
+            '{LOCAL}' => 'GINÁSIO MUNICIPAL',
+        ];
+
+        $this->renderDynamicElements($img, $elements, $replaceMap);
+
+        return $this->outputImage($img, 'preview_art.jpg');
+    }
+
     public function getTemplate(Request $request)
     {
         $name = $request->query('name');
