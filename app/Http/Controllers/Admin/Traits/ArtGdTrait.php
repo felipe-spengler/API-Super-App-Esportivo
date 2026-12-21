@@ -335,7 +335,7 @@ trait ArtGdTrait
                     }
                 }
 
-                if ($sourceImage) {
+                if ($sourceImage && $width > 0 && $height > 0) {
                     $dstX = (int) round($x - ($width / 2));
                     $dstY = (int) round($y - ($height / 2));
                     $srcW = imagesx($sourceImage);
